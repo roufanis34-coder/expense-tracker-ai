@@ -8,15 +8,17 @@ import ExpenseFiltersBar from "./components/ExpenseFilters";
 import ExpenseList from "./components/ExpenseList";
 import Modal from "./components/ui/Modal";
 import ExpenseForm from "./components/ExpenseForm";
+import ExportModal from "./components/ExportModal";
 import { useExpenses } from "./hooks/useExpenses";
 import { useFilters } from "./hooks/useFilters";
 
 export default function Home() {
-  const { expenses, isLoaded, addExpense, updateExpense, deleteExpense, exportCSV } =
+  const { expenses, isLoaded, addExpense, updateExpense, deleteExpense } =
     useExpenses();
   const { filters, filtered, setFilter, resetFilters, hasActiveFilters } =
     useFilters(expenses);
   const [showAddModal, setShowAddModal] = useState(false);
+  const [showExportModal, setShowExportModal] = useState(false);
 
   if (!isLoaded) {
     return (
@@ -30,7 +32,7 @@ export default function Home() {
     <div className="min-h-screen bg-gray-50">
       <Header
         onAdd={() => setShowAddModal(true)}
-        onExport={exportCSV}
+        onExport={() => setShowExportModal(true)}
         expenseCount={expenses.length}
       />
 
@@ -65,6 +67,12 @@ export default function Home() {
           </div>
         </section>
       </main>
+
+      <ExportModal
+        isOpen={showExportModal}
+        onClose={() => setShowExportModal(false)}
+        expenses={expenses}
+      />
 
       <Modal
         isOpen={showAddModal}
